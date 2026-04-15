@@ -107,19 +107,13 @@ class Paper:
 # ---------------------------------------------------------------------------
 
 def rotate_vertices(pts: np.ndarray, p1, p2, ang: float, mask: np.ndarray) -> None:
-    """Rotate points in pts around the 3D axis p1->p2 by ang radians, only where mask is True."""
-    if not np.any(mask):
-        return
-    p1 = np.asarray(p1, float)
-    p2 = np.asarray(p2, float)
-    axis = p2 - p1
-    axis /= np.linalg.norm(axis)
-    v = pts[mask] - p1
-    c, s = np.cos(ang), np.sin(ang)
-    pts[mask] = (v * c
-                 + np.cross(axis, v) * s
-                 + axis * np.dot(v, axis)[:, None] * (1 - c)
-                 + p1)
+    """Rotate points in pts around the 3D axis p1->p2 by ang radians, only where mask is True.
+
+    Must handle arbitrary 3D rotation axes. Only modify pts[mask] in-place.
+    If no points are selected (mask is all False), return immediately.
+    """
+    # TODO: implement rotation around an arbitrary 3D axis
+    raise NotImplementedError
 
 
 # ---------------------------------------------------------------------------
